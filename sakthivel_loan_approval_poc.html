@@ -1,0 +1,450 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.splash{padding:24px 0 20px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem}
+.splash-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:42px;height:42px;border-radius:var(--border-radius-md);background:#E6F1FB;display:flex;align-items:center;justify-content:center}
+.brand-icon i{font-size:22px;color:#185FA5}
+.brand-name{font-size:18px;font-weight:500;color:var(--color-text-primary);line-height:1.2}
+.brand-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.poc-badge{display:flex;align-items:center;gap:8px}
+.poc-pill{font-size:11px;padding:4px 12px;border-radius:99px;background:#FAEEDA;color:#854F0B;font-weight:500}
+.author-pill{font-size:12px;padding:4px 12px;border-radius:99px;background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.nav{display:flex;gap:2px;margin-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ntab{padding:8px 14px;font-size:13px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.ntab.on{color:var(--color-text-primary);border-bottom-color:#185FA5;font-weight:500}
+.pg{display:none}.pg.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.sc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px}
+.slbl{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.sval{font-size:21px;font-weight:500;color:var(--color-text-primary)}
+.ssub{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:10px}
+.card:hover{border-color:var(--color-border-secondary)}
+.card.sel{border-color:#378ADD}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.avt{width:38px;height:38px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#185FA5;flex-shrink:0}
+.cname{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.cid{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+.bdg{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500;white-space:nowrap}
+.b-pending{background:#FAEEDA;color:#854F0B}
+.b-review{background:#E6F1FB;color:#185FA5}
+.b-approved{background:#EAF3DE;color:#3B6D11}
+.b-rejected{background:#FCEBEB;color:#A32D2D}
+.b-disbursed{background:#E1F5EE;color:#0F6E56}
+.b-ok{background:#EAF3DE;color:#3B6D11}
+.b-warn{background:#FAEEDA;color:#854F0B}
+.b-fail{background:#FCEBEB;color:#A32D2D}
+.b-na{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.meta{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
+.mi .ml{font-size:11px;color:var(--color-text-tertiary);margin-bottom:2px}
+.mi .mv{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pbar{display:flex;align-items:center;gap:3px;margin-top:12px}
+.pdot{width:7px;height:7px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary)}
+.pdot.done{background:#1D9E75;border-color:#1D9E75}
+.pdot.act{background:#378ADD;border-color:#378ADD}
+.pdot.fail{background:#E24B4A;border-color:#E24B4A}
+.pline{flex:1;height:1px;background:var(--color-border-tertiary)}
+.pline.done{background:#1D9E75}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sr{display:flex;gap:8px;margin-bottom:12px}
+.sr input{flex:1;font-size:13px}
+.sr select{font-size:13px}
+.slbl2{font-size:11px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ii .il{font-size:12px;color:var(--color-text-secondary);margin-bottom:2px}
+.ii .iv{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.dg{display:flex;flex-direction:column;gap:5px}
+.dr{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);cursor:pointer}
+.dr:hover{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary)}
+.dn{font-size:13px;color:var(--color-text-primary);display:flex;align-items:center;gap:7px}
+.dn i{font-size:15px;color:var(--color-text-secondary)}
+.drm{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.tl{display:flex;flex-direction:column}
+.tli{display:flex;gap:10px;padding-bottom:14px;position:relative}
+.tli:not(:last-child):before{content:'';position:absolute;left:10px;top:22px;bottom:0;width:1px;background:var(--color-border-tertiary)}
+.tico{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.ti-d{background:#EAF3DE;color:#3B6D11}
+.ti-a{background:#E6F1FB;color:#185FA5}
+.ti-p{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.ti-f{background:#FCEBEB;color:#A32D2D}
+.tt{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.td2{font-size:11px;color:var(--color-text-tertiary);margin-top:1px}
+.tn{font-size:12px;color:var(--color-text-secondary);margin-top:5px;background:var(--color-background-secondary);padding:5px 9px;border-radius:var(--border-radius-md)}
+.arow{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.arow button{font-size:12px;padding:7px 14px}
+.btn-app{background:#EAF3DE!important;color:#3B6D11!important;border-color:#97C459!important}
+.btn-rej{background:#FCEBEB!important;color:#A32D2D!important;border-color:#F09595!important}
+.sbar{height:6px;border-radius:3px;background:var(--color-background-secondary);margin-top:5px;overflow:hidden}
+.sfill{height:100%;border-radius:3px}
+.toastEl{padding:10px 14px;font-size:13px;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);color:var(--color-text-primary);display:none;margin-bottom:12px}
+.mm{background:rgba(0,0,0,0.32);min-height:420px;display:none;align-items:center;justify-content:center;border-radius:var(--border-radius-lg);margin-top:10px}
+.mm.open{display:flex}
+.mbox{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:20px;width:100%;max-width:420px}
+.mbox h3{font-size:15px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary)}
+.mf{margin-bottom:12px}
+.mf label{font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+.mf input,.mf select,.mf textarea{width:100%;font-size:13px}
+.mf textarea{height:60px;resize:vertical}
+.mbtns{display:flex;gap:8px;margin-top:14px}
+.rv.ok{color:#3B6D11}.rv.warn{color:#854F0B}.rv.bad{color:#A32D2D}
+.empty{text-align:center;padding:36px 16px;color:var(--color-text-tertiary);font-size:14px}
+@media(max-width:580px){.stats{grid-template-columns:1fr 1fr}.tcol{grid-template-columns:1fr}.ig{grid-template-columns:1fr}}
+</style>
+
+<h2 class="sr-only">Sakthivel's Loan Approval POC — India government-compliant loan processing system with document validation, CIBIL scoring, and multi-stage approval workflow</h2>
+
+<div style="padding:1rem 0">
+
+<div class="splash">
+  <div class="splash-top">
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-building-bank" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand-name">Vel Wealth Management</div>
+        <div class="brand-sub">Loan approval processing system</div>
+      </div>
+    </div>
+    <div class="poc-badge">
+      <span class="poc-pill"><i class="ti ti-flask" aria-hidden="true"></i> POC</span>
+      <span class="author-pill"><i class="ti ti-user" aria-hidden="true"></i> Sakthivel</span>
+    </div>
+  </div>
+</div>
+
+<div id="toastEl" class="toastEl"></div>
+
+<div class="nav">
+  <button class="ntab on" onclick="showPg('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</button>
+  <button class="ntab" onclick="showPg('applications',this)"><i class="ti ti-file-description" aria-hidden="true"></i> Applications</button>
+  <button class="ntab" onclick="showPg('compliance',this)"><i class="ti ti-shield-check" aria-hidden="true"></i> Compliance</button>
+  <button class="ntab" onclick="showPg('risk',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Risk matrix</button>
+</div>
+
+<div id="pg-dashboard" class="pg on">
+  <div class="stats" id="dashStats"></div>
+  <div class="tcol">
+    <div>
+      <div class="slbl2" style="margin-top:0">Recent applications</div>
+      <div id="dashList"></div>
+    </div>
+    <div>
+      <div class="slbl2" style="margin-top:0">Document compliance rate</div>
+      <div id="compChart"></div>
+      <div class="slbl2">Quick actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button onclick="showPg('applications',document.querySelectorAll('.ntab')[1])">View all applications</button>
+        <button onclick="sendPrompt('Generate a compliance summary report for all pending loan applications in Vel Wealth Management — Sakthivel POC')">AI compliance report ↗</button>
+        <button onclick="sendPrompt('What are the latest RBI and NHB guidelines for home loan approvals in India 2025?')">RBI guidelines ↗</button>
+        <button onclick="sendPrompt('Explain CERSAI registration process for secured home loans in India')">CERSAI guide ↗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pg-applications" class="pg">
+  <div class="sr">
+    <input type="text" id="srch" placeholder="Search by name or loan ID…" oninput="renderApps()">
+    <select id="stF" onchange="renderApps()">
+      <option value="">All statuses</option>
+      <option value="pending">Pending</option>
+      <option value="review">Under review</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+      <option value="disbursed">Disbursed</option>
+    </select>
+    <select id="tyF" onchange="renderApps()">
+      <option value="">All types</option>
+      <option value="Home Loan">Home loan</option>
+      <option value="Personal Loan">Personal loan</option>
+      <option value="Business Loan">Business loan</option>
+      <option value="Vehicle Loan">Vehicle loan</option>
+      <option value="Education Loan">Education loan</option>
+    </select>
+  </div>
+  <div class="tcol">
+    <div id="appList"></div>
+    <div id="appDetail"><div class="empty"><i class="ti ti-file-search" style="font-size:28px;display:block;margin-bottom:10px"></i>Select an application to review</div></div>
+  </div>
+</div>
+
+<div id="pg-compliance" class="pg">
+  <div class="slbl2" style="margin-top:0">Regulatory document checklist — RBI / NHB / EPFO / UIDAI / RERA standards</div>
+  <div id="compPage"></div>
+</div>
+
+<div id="pg-risk" class="pg">
+  <div class="slbl2" style="margin-top:0">Risk scoring matrix — all applicants</div>
+  <div id="riskPage"></div>
+</div>
+
+<div id="docModal" class="mm">
+  <div class="mbox">
+    <h3 id="mTitle">Validate document</h3>
+    <div class="mf"><label>Document reference / number</label><input type="text" id="mNum" placeholder="e.g. ABCDE1234F / UAN: 1012345678"></div>
+    <div class="mf"><label>Validation status</label>
+      <select id="mSt"><option value="verified">Verified</option><option value="pending">Pending review</option><option value="rejected">Rejected / mismatch</option></select>
+    </div>
+    <div class="mf"><label>Verified by</label><input type="text" id="mVer" placeholder="Officer name"></div>
+    <div class="mf"><label>Remarks</label><textarea id="mRem" placeholder="Validation notes, discrepancies, observations…"></textarea></div>
+    <div class="mbtns">
+      <button onclick="saveDoc()" style="flex:1">Save validation</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const STAGES=['Application received','KYC & identity','Income verification','Credit assessment','Property & asset check','Legal & technical','Committee review','Sanction & disbursal'];
+
+const DOCS={
+  'Identity & KYC':[
+    {id:'pan',name:'PAN card',icon:'ti-id',reg:'Income Tax Act 1961 — mandatory for loans >₹50,000; link to Aadhaar required',field:'PAN (10-char alphanumeric, e.g. AAAAA0000A)'},
+    {id:'aadhar',name:'Aadhaar card',icon:'ti-fingerprint',reg:'UIDAI / RBI KYC Master Directions 2016 — OTP-based e-KYC; biometric update every 10 years',field:'12-digit UID; masked in records per UIDAI circular'},
+    {id:'ovd',name:'OVD — Passport / Voter ID / Driving licence',icon:'ti-license',reg:'Prevention of Money Laundering Rules 2005 — officially valid document for address proof',field:'Document number, expiry date, issuing authority'}
+  ],
+  'Income proof':[
+    {id:'salary3',name:'Salary slips — last 3 months',icon:'ti-receipt',reg:'Bank lending norms — must show basic pay, HRA, gross, net pay, PF/PT deductions, TDS',field:'Employer name, gross salary, net salary, month/year'},
+    {id:'form16a',name:'Form 16A — TDS certificate',icon:'ti-file-invoice',reg:'Income Tax Dept — Part A: quarterly TDS deducted & deposited; TRACES-generated mandatory',field:'TAN of employer, deductee PAN, assessment year, total TDS'},
+    {id:'form16b',name:'Form 16B — salary breakup',icon:'ti-file-invoice',reg:'Income Tax Dept — Part B: gross salary, perquisites, deductions u/s 80C-80U, net taxable income',field:'Gross salary, exemptions, deductions, taxable income'},
+    {id:'itr2y',name:'ITR — last 2 assessment years',icon:'ti-clipboard-list',reg:'CBDT — self-employed: mandatory; salaried with income >₹50L or multiple sources: required',field:'Acknowledgement number, total income, tax paid, refund status'},
+    {id:'offer',name:'Offer letter / increment letter',icon:'ti-briefcase',reg:'Bank policy — required for joiners <6 months employment or salary hike >20% in last cycle',field:'Current CTC, designation, joining date, employer letterhead'},
+    {id:'uan',name:'UAN & EPF passbook — 6 months',icon:'ti-building-factory',reg:'EPFO — validates employment continuity; salary credit verification; auto-KYC via EPFO portal',field:'UAN (12-digit), employer code, monthly PF credit history'}
+  ],
+  'Bank & financial statements':[
+    {id:'bank6',name:'Bank statement — last 6 months',icon:'ti-building-bank',reg:'RBI KYC Master Circular — reflects cash flow, salary credits, existing EMI debits, avg balance',field:'Account no., bank name, IFSC, average monthly balance, bounce count'},
+    {id:'bank2y',name:'Bank statement — last 2 years',icon:'ti-building-bank',reg:'NHB guidelines — mandatory for home loans above ₹30 lakh; shows savings pattern & stability',field:'Two-year period, any cheque dishonour, SB/current account'}
+  ],
+  'Credit & liabilities':[
+    {id:'cibil',name:'CIBIL / Equifax credit report',icon:'ti-chart-bar',reg:'RBI — report must be <90 days old; from licensed CIC; min score 650-700 per lender policy; DPD history critical',field:'Credit score, active loan accounts, DPD (days past due) history, enquiries'},
+    {id:'cersai',name:'CERSAI registration search',icon:'ti-database',reg:'CERSAI Act 2002 — mandatory for all secured loans; check existing charges/mortgages on property',field:'CERSAI search reference no., encumbrance status, existing charge holder'}
+  ],
+  'Property documents':[
+    {id:'saleagreement',name:'Builder sale agreement / allotment letter',icon:'ti-home',reg:'Registration Act 1908 — must be registered; stamp duty paid per state schedule; RERA clause mandatory',field:'Property description, total cost, builder RERA no., payment schedule'},
+    {id:'rera',name:'RERA project registration',icon:'ti-building-community',reg:'Real Estate (Regulation & Development) Act 2016 — mandatory for under-construction; verify on state RERA portal',field:'RERA project ID, promoter registration, completion date'},
+    {id:'titlechain',name:'Title deed & chain of documents',icon:'ti-scroll',reg:'Property law — minimum 13-year encumbrance certificate from sub-registrar; complete chain of ownership',field:'Survey no., EC period, all previous sale deeds, mutation records'},
+    {id:'lawyernoc',name:'Legal opinion — empanelled advocate',icon:'ti-scale',reg:'Bank internal policy — signed opinion from bank-panel lawyer confirming clear & marketable title',field:'Bar council no., date of opinion, encumbrance clear certificate, EC period'},
+    {id:'valuation',name:'Property valuation report — surveyor',icon:'ti-ruler',reg:'IBA / bank policy — certified valuer under Wealth Tax Act 1957; determines LTV & loan eligibility',field:'Surveyor reg. no., market value, distress value, LTV calculation'},
+    {id:'oc',name:'Occupancy / completion certificate',icon:'ti-file-certificate',reg:'Municipal / BDA authority — mandatory for ready-to-occupy; confirms plan approval, building bye-laws',field:'OC number, issuing municipal body, date, approved plan reference'},
+    {id:'insurance',name:'Property insurance policy',icon:'ti-shield',reg:'RBI / SARFAESI Act — property must be insured for loan tenure; bank as co-beneficiary',field:'Policy no., sum insured, insurer, tenure, premium receipt'}
+  ],
+  'Office & business proof':[
+    {id:'officeproof',name:'Office address proof',icon:'ti-building',reg:'RBI KYC norms — utility bill / rent agreement / GST cert for current business address',field:'Address, ownership / lease status, utility account number'},
+    {id:'gst',name:'GST registration certificate',icon:'ti-file-text',reg:'CGST Act 2017 — mandatory for business loans; turnover >₹40L goods / >₹20L services',field:'GSTIN (15-digit), registration date, business name, HSN/SAC'}
+  ]
+};
+
+const LOANS=[
+  {id:'VWM-HL-001',name:'Arjun Mehta',ini:'AM',type:'Home Loan',amount:4500000,emi:38500,tenure:20,applied:'05 Jun 2025',status:'approved',stage:6,cibil:742,income:125000,pan:'AAABM1234C',aadhar:'XXXX XXXX 9012',uan:'101234567890',employer:'Infosys Ltd',property:{address:'Flat 4B, Prestige Lakeside, Whitefield, Bengaluru',value:5200000,ltv:86,rera:'PRM/KA/RERA/1251/446/PR/180921/004112'},docs:{pan:'verified',aadhar:'verified',ovd:'verified',salary3:'verified',form16a:'verified',form16b:'verified',itr2y:'verified',offer:'verified',uan:'verified',bank6:'verified',bank2y:'verified',cibil:'verified',cersai:'verified',saleagreement:'verified',rera:'verified',titlechain:'verified',lawyernoc:'verified',valuation:'verified',oc:'verified',insurance:'pending',officeproof:'verified',gst:'na'},remarks:{pan:'PAN-Aadhaar linked — verified via NSDL',cibil:'Score 742 — excellent; no DPD; 2 active loans in good standing',lawyernoc:'Clear title; 15-year EC obtained from sub-registrar',valuation:'Cert. no. RV/BLR/2025/0041; market ₹52L; LTV 86.5%',insurance:'NOC from insurer awaited — final disbursement hold'},timeline:['Application received with complete KYC set','PAN e-verify + Aadhaar OTP e-KYC completed','Form 16A/B, salary slips 3M verified; ITR 2Y matched with 26AS','CIBIL 742; CERSAI search clear — no prior charges','Title deed 15Y clear; RERA active; valuation ₹52L','Legal NOC issued; surveyor report approved','Sanctioned ₹45L @ 8.65% p.a. — committee approved','Property insurance NOC pending; disbursal on hold']},
+  {id:'VWM-PL-002',name:'Priya Nair',ini:'PN',type:'Personal Loan',amount:350000,emi:9800,tenure:3,applied:'08 Jun 2025',status:'review',stage:3,cibil:689,income:58000,pan:'BBBPN5678D',aadhar:'XXXX XXXX 3456',uan:'101987654321',employer:'Capgemini India',property:null,docs:{pan:'verified',aadhar:'verified',ovd:'verified',salary3:'verified',form16a:'verified',form16b:'pending',itr2y:'na',offer:'verified',uan:'verified',bank6:'verified',bank2y:'na',cibil:'verified',cersai:'na',saleagreement:'na',rera:'na',titlechain:'na',lawyernoc:'na',valuation:'na',oc:'na',insurance:'na',officeproof:'na',gst:'na'},remarks:{cibil:'Score 689 — good; 1 DPD 30 days 18M ago',form16b:'Awaiting Form 16B from employer HR — follow-up sent'},timeline:['Application with KYC received','PAN e-verify + Aadhaar OTP completed','Salary slips 3M verified; Form 16B awaited','CIBIL 689 assessed — borderline; credit review ongoing','','','','']},
+  {id:'VWM-BL-003',name:'Rohan Sharma',ini:'RS',type:'Business Loan',amount:1200000,emi:28000,tenure:5,applied:'01 Jun 2025',status:'rejected',stage:4,cibil:598,income:185000,pan:'CCPRS9012E',aadhar:'XXXX XXXX 7890',uan:'NA',employer:'RS Enterprises (Self)',property:null,docs:{pan:'verified',aadhar:'verified',ovd:'verified',salary3:'na',form16a:'na',form16b:'na',itr2y:'verified',offer:'na',uan:'na',bank6:'verified',bank2y:'verified',cibil:'rejected',cersai:'verified',saleagreement:'na',rera:'na',titlechain:'na',lawyernoc:'na',valuation:'na',oc:'na',insurance:'na',officeproof:'verified',gst:'verified'},remarks:{cibil:'Score 598 — below threshold; 3 DPD >90 days in 24M; 1 written-off account',gst:'GSTIN 29AAQFR1234C1Z5 active; 3-year filing history clean'},timeline:['Application received with GST & ITR docs','PAN & Aadhaar e-KYC completed','ITR 2Y & bank statement 2Y verified; turnover consistent','CIBIL 598 — failed minimum threshold of 650','Application rejected — credit risk unacceptable; DPD history','','','']},
+  {id:'VWM-HL-004',name:'Deepa Krishnan',ini:'DK',type:'Home Loan',amount:8000000,emi:65000,tenure:25,applied:'10 Jun 2025',status:'pending',stage:0,cibil:0,income:280000,pan:'DDDDK4321F',aadhar:'XXXX XXXX 1122',uan:'100123456789',employer:'TCS Ltd',property:{address:'Villa 12, Prestige Golfshire, Nandi Hills Rd, Bengaluru',value:9500000,ltv:84,rera:'PRM/KA/RERA/1251/309/PR/101220/002198'},docs:{pan:'pending',aadhar:'pending',ovd:'pending',salary3:'pending',form16a:'pending',form16b:'pending',itr2y:'pending',offer:'pending',uan:'pending',bank6:'pending',bank2y:'pending',cibil:'pending',cersai:'pending',saleagreement:'pending',rera:'pending',titlechain:'pending',lawyernoc:'pending',valuation:'pending',oc:'pending',insurance:'pending',officeproof:'pending',gst:'na'},remarks:{},timeline:['Application submitted — complete document set awaited','','','','','','','']},
+  {id:'VWM-VL-005',name:'Suresh Iyer',ini:'SI',type:'Vehicle Loan',amount:650000,emi:14200,tenure:5,applied:'28 May 2025',status:'disbursed',stage:7,cibil:716,income:78000,pan:'EEEESI5678G',aadhar:'XXXX XXXX 4433',uan:'101122334455',employer:'Wipro Technologies',property:null,docs:{pan:'verified',aadhar:'verified',ovd:'verified',salary3:'verified',form16a:'verified',form16b:'verified',itr2y:'na',offer:'na',uan:'verified',bank6:'verified',bank2y:'na',cibil:'verified',cersai:'na',saleagreement:'na',rera:'na',titlechain:'na',lawyernoc:'na',valuation:'verified',oc:'na',insurance:'na',officeproof:'na',gst:'na'},remarks:{cibil:'Score 716 — good; clean repayment history; 1 active home loan',valuation:'Vehicle ex-showroom ₹6.85L; LTV 94.9% — within 95% vehicle norms'},timeline:['Application with KYC & salary docs received','PAN, Aadhaar e-KYC completed','Salary slips 3M & Form 16A/B verified; income confirmed','CIBIL 716 — good; approved; no DPD in 36M','Vehicle RC & dealer invoice verified; valuation done','NA — unsecured vehicle loan','Sanctioned ₹6.5L @ 9.2% p.a. — approved','Disbursed to dealer 02 Jun 2025; RC hypothecation done']},
+  {id:'VWM-EL-006',name:'Kavita Reddy',ini:'KR',type:'Education Loan',amount:1500000,emi:18500,tenure:10,applied:'12 Jun 2025',status:'review',stage:2,cibil:0,income:0,pan:'FFFKR2233H',aadhar:'XXXX XXXX 9988',uan:'NA',employer:'IIT Hyderabad (Student)',property:null,docs:{pan:'verified',aadhar:'verified',ovd:'verified',salary3:'na',form16a:'na',form16b:'na',itr2y:'na',offer:'na',uan:'na',bank6:'verified',bank2y:'na',cibil:'na',cersai:'na',saleagreement:'na',rera:'na',titlechain:'na',lawyernoc:'na',valuation:'na',oc:'na',insurance:'na',officeproof:'na',gst:'na'},remarks:{pan:'Co-applicant (parent) PAN GGGKR9988J verified',bank6:'Co-applicant 6M bank statement verified; avg balance ₹1.8L'},timeline:['Application with admission letter & fee schedule','PAN & Aadhaar — student & co-applicant verified','Co-applicant income & bank statements under review','','','','','']}
+];
+
+let selId=null,mDoc=null,mLoan=null;
+
+function fmt(n){return'₹'+n.toLocaleString('en-IN')}
+function showPg(id,el){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  el.classList.add('on');
+  if(id==='dashboard')renderDash();
+  if(id==='applications'){renderApps();if(selId)renderDetail(selId);}
+  if(id==='compliance')renderComp();
+  if(id==='risk')renderRisk();
+}
+function toast(m){const t=document.getElementById('toastEl');t.textContent=m;t.style.display='block';setTimeout(()=>{t.style.display='none'},2800)}
+function dSt(s){
+  if(s==='verified')return'<span class="bdg b-ok"><i class="ti ti-check" aria-hidden="true"></i> Verified</span>';
+  if(s==='pending')return'<span class="bdg b-warn"><i class="ti ti-clock" aria-hidden="true"></i> Pending</span>';
+  if(s==='rejected')return'<span class="bdg b-fail"><i class="ti ti-x" aria-hidden="true"></i> Rejected</span>';
+  return'<span class="bdg b-na">N/A</span>';
+}
+function cPct(l){const r=Object.entries(l.docs).filter(([,v])=>v!=='na');return r.length?Math.round(r.filter(([,v])=>v==='verified').length/r.length*100):0}
+function pBar(l){
+  let h='<div class="pbar">';
+  STAGES.forEach((s,i)=>{
+    let c='pdot';
+    if(l.status==='rejected'&&i===l.stage)c+=' fail';
+    else if(i<l.stage||(l.status==='approved'||l.status==='disbursed'))c+=' done';
+    else if(i===l.stage)c+=' act';
+    h+=`<div class="${c}" title="${s}"></div>`;
+    if(i<STAGES.length-1){const ld=i<l.stage&&l.status!=='rejected';h+=`<div class="pline${ld?' done':''}"></div>`;}
+  });
+  return h+'</div>';
+}
+function renderDash(){
+  const tot=LOANS.length,pend=LOANS.filter(l=>l.status==='pending').length,rev=LOANS.filter(l=>l.status==='review').length,app=LOANS.filter(l=>l.status==='approved'||l.status==='disbursed').length,rej=LOANS.filter(l=>l.status==='rejected').length;
+  const sanc=LOANS.filter(l=>l.status==='approved'||l.status==='disbursed').reduce((a,l)=>a+l.amount,0);
+  document.getElementById('dashStats').innerHTML=`
+    <div class="sc"><div class="slbl">Applications</div><div class="sval">${tot}</div><div class="ssub">Current cycle</div></div>
+    <div class="sc"><div class="slbl">In pipeline</div><div class="sval">${pend+rev}</div><div class="ssub">${pend} pending · ${rev} review</div></div>
+    <div class="sc"><div class="slbl">Sanctioned</div><div class="sval">${app}</div><div class="ssub">${rej} rejected</div></div>
+    <div class="sc"><div class="slbl">Amount sanctioned</div><div class="sval" style="font-size:15px">${fmt(sanc)}</div><div class="ssub">Across ${app} loans</div></div>`;
+  document.getElementById('dashList').innerHTML=LOANS.slice(0,4).map(l=>`
+    <div class="card" style="cursor:pointer" onclick="showPg('applications',document.querySelectorAll('.ntab')[1]);setTimeout(()=>selLoan('${l.id}'),60)">
+      <div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="avt">${l.ini}</div><div><div class="cname">${l.name}</div><div class="cid">${l.id}</div></div></div><span class="bdg b-${l.status}">${l.status[0].toUpperCase()+l.status.slice(1)}</span></div>
+      <div class="meta"><div class="mi"><div class="ml">Amount</div><div class="mv">${fmt(l.amount)}</div></div><div class="mi"><div class="ml">Type</div><div class="mv">${l.type}</div></div><div class="mi"><div class="ml">Doc %</div><div class="mv">${cPct(l)}%</div></div></div>
+    </div>`).join('');
+  const allD=Object.values(DOCS).flat();
+  const ds=allD.map(d=>{const tot=LOANS.filter(l=>l.docs[d.id]&&l.docs[d.id]!=='na').length;const ver=LOANS.filter(l=>l.docs[d.id]==='verified').length;return{n:d.name,p:tot?Math.round(ver/tot*100):100,t:tot}}).filter(d=>d.t>0).sort((a,b)=>a.p-b.p).slice(0,7);
+  document.getElementById('compChart').innerHTML=ds.map(d=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:3px"><span>${d.n.length>34?d.n.substring(0,34)+'…':d.n}</span><span style="font-weight:500;color:${d.p>=80?'#3B6D11':d.p>=50?'#854F0B':'#A32D2D'}">${d.p}%</span></div><div class="sbar"><div class="sfill" style="width:${d.p}%;background:${d.p>=80?'#639922':d.p>=50?'#BA7517':'#E24B4A'}"></div></div></div>`).join('');
+}
+function renderApps(){
+  const q=(document.getElementById('srch')?.value||'').toLowerCase();
+  const st=document.getElementById('stF')?.value||'';
+  const ty=document.getElementById('tyF')?.value||'';
+  const fil=LOANS.filter(l=>{if(st&&l.status!==st)return false;if(ty&&l.type!==ty)return false;if(q&&!l.name.toLowerCase().includes(q)&&!l.id.toLowerCase().includes(q))return false;return true;});
+  document.getElementById('appList').innerHTML=fil.length?fil.map(l=>`
+    <div class="card${selId===l.id?' sel':''}" onclick="selLoan('${l.id}')">
+      <div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="avt">${l.ini}</div><div><div class="cname">${l.name}</div><div class="cid">${l.id} · ${l.type}</div></div></div><span class="bdg b-${l.status}">${l.status[0].toUpperCase()+l.status.slice(1)}</span></div>
+      <div class="meta"><div class="mi"><div class="ml">Amount</div><div class="mv">${fmt(l.amount)}</div></div><div class="mi"><div class="ml">EMI</div><div class="mv">${fmt(l.emi)}/mo</div></div><div class="mi"><div class="ml">CIBIL</div><div class="mv">${l.cibil||'—'}</div></div><div class="mi"><div class="ml">Doc %</div><div class="mv">${cPct(l)}%</div></div></div>
+      ${pBar(l)}
+    </div>`).join(''):'<div class="empty">No applications found</div>';
+}
+function selLoan(id){selId=id;renderApps();renderDetail(id);}
+function renderDetail(id){
+  const l=LOANS.find(x=>x.id===id);
+  if(!l){document.getElementById('appDetail').innerHTML='<div class="empty">Select an application</div>';return;}
+  const pct=cPct(l);
+  const canAct=l.status==='review'||l.status==='pending';
+  const tlH=STAGES.map((s,i)=>{
+    let tc,ic;
+    if(l.status==='rejected'&&i===l.stage){tc='ti-f';ic='ti-x';}
+    else if(i<l.stage||(l.status==='approved'||l.status==='disbursed')){tc='ti-d';ic='ti-check';}
+    else if(i===l.stage){tc='ti-a';ic='ti-clock';}
+    else{tc='ti-p';ic='ti-circle';}
+    const note=l.timeline[i]?`<div class="tn">${l.timeline[i]}</div>`:'';
+    return`<div class="tli"><div class="tico ${tc}" aria-hidden="true"><i class="ti ${ic}"></i></div><div><div class="tt">${s}</div><div class="td2">Stage ${i+1} of 8</div>${note}</div></div>`;
+  }).join('');
+  const propH=l.property?`<div class="slbl2">Property details</div><div class="ig">
+    <div class="ii"><div class="il">Address</div><div class="iv" style="font-size:12px">${l.property.address}</div></div>
+    <div class="ii"><div class="il">Market value</div><div class="iv">${fmt(l.property.value)}</div></div>
+    <div class="ii"><div class="il">LTV ratio</div><div class="iv" style="color:${l.property.ltv<=80?'#3B6D11':l.property.ltv<=90?'#854F0B':'#A32D2D'}">${l.property.ltv}%</div></div>
+    <div class="ii"><div class="il">RERA ID</div><div class="iv" style="font-size:11px">${l.property.rera}</div></div>
+  </div>`:'';
+  const allCats=Object.entries(DOCS);
+  const docH=allCats.map(([cat,items])=>{
+    const rel=items.filter(d=>l.docs[d.id]&&l.docs[d.id]!=='na');
+    if(!rel.length)return'';
+    return`<div class="slbl2">${cat}</div><div class="dg">${rel.map(d=>`<div class="dr" onclick="openModal('${d.id}','${l.id}')"><div><div class="dn"><i class="ti ${d.icon}" aria-hidden="true"></i>${d.name}</div>${l.remarks[d.id]?`<div class="drm">${l.remarks[d.id]}</div>`:''}</div>${dSt(l.docs[d.id])}</div>`).join('')}</div>`;
+  }).join('');
+  document.getElementById('appDetail').innerHTML=`<div class="card" style="cursor:default">
+    <div class="row" style="margin-bottom:14px"><div style="display:flex;gap:12px;align-items:center"><div class="avt" style="width:44px;height:44px;font-size:15px">${l.ini}</div><div><div class="cname" style="font-size:15px">${l.name}</div><div class="cid">${l.id} · ${l.type}</div></div></div><span class="bdg b-${l.status}" style="font-size:12px;padding:5px 12px">${l.status[0].toUpperCase()+l.status.slice(1)}</span></div>
+    <div class="slbl2" style="margin-top:0">Loan summary</div>
+    <div class="ig">
+      <div class="ii"><div class="il">Loan amount</div><div class="iv">${fmt(l.amount)}</div></div>
+      <div class="ii"><div class="il">Monthly EMI</div><div class="iv">${fmt(l.emi)}</div></div>
+      <div class="ii"><div class="il">Tenure</div><div class="iv">${l.tenure} years</div></div>
+      <div class="ii"><div class="il">Applied on</div><div class="iv">${l.applied}</div></div>
+    </div>
+    <div class="slbl2">Applicant profile</div>
+    <div class="ig">
+      <div class="ii"><div class="il">PAN</div><div class="iv">${l.pan}</div></div>
+      <div class="ii"><div class="il">Aadhaar (masked)</div><div class="iv">${l.aadhar}</div></div>
+      <div class="ii"><div class="il">UAN</div><div class="iv">${l.uan}</div></div>
+      <div class="ii"><div class="il">Employer / entity</div><div class="iv">${l.employer}</div></div>
+      <div class="ii"><div class="il">CIBIL score</div><div class="iv" style="color:${l.cibil>=700?'#3B6D11':l.cibil>=650?'#854F0B':l.cibil>0?'#A32D2D':'var(--color-text-secondary)'}">${l.cibil||'Not yet assessed'}</div></div>
+      <div class="ii"><div class="il">Monthly income</div><div class="iv">${l.income?fmt(l.income):'—'}</div></div>
+      ${l.income?`<div class="ii"><div class="il">FOIR (EMI-to-income)</div><div class="iv" style="color:${(l.emi/l.income)<=0.4?'#3B6D11':(l.emi/l.income)<=0.55?'#854F0B':'#A32D2D'}">${((l.emi/l.income)*100).toFixed(1)}%</div></div>`:''}
+      <div class="ii"><div class="il">Doc compliance</div><div class="iv" style="color:${pct>=80?'#3B6D11':pct>=50?'#854F0B':'#A32D2D'}">${pct}%</div></div>
+    </div>
+    ${propH}
+    <div class="slbl2">Document validation <span style="font-size:11px;font-weight:400;color:var(--color-text-tertiary)">— click any row to update</span></div>
+    ${docH}
+    <div class="slbl2">Approval timeline — 8 stages</div>
+    <div class="tl">${tlH}</div>
+    ${canAct?`<div class="arow">
+      <button class="btn-app" onclick="updSt('${l.id}','approved')"><i class="ti ti-check" aria-hidden="true"></i> Approve</button>
+      <button class="btn-rej" onclick="updSt('${l.id}','rejected')"><i class="ti ti-x" aria-hidden="true"></i> Reject</button>
+      <button onclick="sendPrompt('Full compliance & risk analysis for Vel Wealth Management loan ${l.id} — ${l.name}, ${l.type} ₹${l.amount.toLocaleString('en-IN')}, CIBIL ${l.cibil||'not assessed'}, income ₹${l.income||0}/month, FOIR ${l.income?((l.emi/l.income)*100).toFixed(1)+'%':'unknown'}, doc compliance ${pct}%. Assess against RBI and NHB standards and recommend.')">AI analysis ↗</button>
+    </div>`:''}
+  </div>`;
+}
+function openModal(docId,loanId){
+  const l=LOANS.find(x=>x.id===loanId);
+  const doc=Object.values(DOCS).flat().find(d=>d.id===docId);
+  mDoc=docId;mLoan=loanId;
+  document.getElementById('mTitle').textContent='Validate: '+doc.name;
+  document.getElementById('mNum').value='';
+  document.getElementById('mSt').value=l.docs[docId]==='na'?'pending':l.docs[docId];
+  document.getElementById('mVer').value='';
+  document.getElementById('mRem').value=l.remarks[docId]||'';
+  document.getElementById('docModal').classList.add('open');
+}
+function closeModal(){document.getElementById('docModal').classList.remove('open');mDoc=null;mLoan=null;}
+function saveDoc(){
+  if(!mDoc||!mLoan)return;
+  const l=LOANS.find(x=>x.id===mLoan);
+  l.docs[mDoc]=document.getElementById('mSt').value;
+  const rem=document.getElementById('mRem').value;
+  if(rem)l.remarks[mDoc]=rem;
+  closeModal();renderDetail(mLoan);renderDash();toast('Document validation saved');
+}
+function updSt(id,st){
+  const l=LOANS.find(x=>x.id===id);l.status=st;
+  if(st==='approved'){l.stage=6;l.timeline[6]='Approved by loan officer — sanction letter to be issued';}
+  if(st==='rejected'){l.timeline[l.stage]='Rejected by loan officer — file closed';}
+  renderApps();renderDetail(id);renderDash();toast('Status updated to '+st);
+}
+function renderComp(){
+  document.getElementById('compPage').innerHTML=Object.entries(DOCS).map(([cat,items])=>`
+    <div style="margin-bottom:1.5rem">
+      <div class="slbl2" style="margin-top:0">${cat}</div>
+      ${items.map(d=>`<div class="card" style="margin-bottom:8px;cursor:default">
+        <div class="row" style="align-items:flex-start">
+          <div style="display:flex;gap:10px;flex:1;align-items:flex-start">
+            <i class="ti ${d.icon}" style="font-size:18px;margin-top:2px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+            <div>
+              <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">${d.name}</div>
+              <div style="font-size:12px;color:var(--color-text-secondary);margin-top:3px">${d.reg}</div>
+              <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:4px">Field: ${d.field}</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
+            ${LOANS.filter(l=>l.docs[d.id]&&l.docs[d.id]!=='na').map(l=>`<div style="display:flex;align-items:center;gap:5px"><span style="font-size:11px;color:var(--color-text-tertiary)">${l.ini}</span>${dSt(l.docs[d.id])}</div>`).join('')||'<span style="font-size:12px;color:var(--color-text-tertiary)">No applicants</span>'}
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>`).join('');
+}
+function rScore(l){
+  let s=0;
+  if(l.cibil>=750)s+=30;else if(l.cibil>=700)s+=22;else if(l.cibil>=650)s+=12;else if(l.cibil>0)s+=0;else s+=15;
+  if(l.income&&(l.emi/l.income)<=0.35)s+=25;else if(l.income&&(l.emi/l.income)<=0.5)s+=15;else if(l.income)s+=5;else s+=12;
+  const p=cPct(l);
+  if(p>=90)s+=25;else if(p>=70)s+=15;else if(p>=50)s+=8;else s+=2;
+  if(l.property&&l.property.ltv<=80)s+=20;else if(l.property&&l.property.ltv<=90)s+=12;else if(l.property)s+=5;else s+=15;
+  return Math.min(100,s);
+}
+function renderRisk(){
+  document.getElementById('riskPage').innerHTML=LOANS.map(l=>{
+    const sc=rScore(l);const tier=sc>=75?{t:'Low risk',c:'approved'}:sc>=50?{t:'Medium risk',c:'pending'}:{t:'High risk',c:'rejected'};
+    const foir=l.income?((l.emi/l.income)*100).toFixed(1)+'%':'—';
+    return`<div class="card" style="cursor:default">
+      <div class="row" style="margin-bottom:12px">
+        <div style="display:flex;gap:10px;align-items:center"><div class="avt">${l.ini}</div><div><div class="cname">${l.name}</div><div class="cid">${l.id} · ${l.type}</div></div></div>
+        <div style="display:flex;gap:6px"><span class="bdg b-${l.status}">${l.status[0].toUpperCase()+l.status.slice(1)}</span><span class="bdg b-${tier.c}">${tier.t}</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+        <div><div class="slbl">CIBIL</div><div class="rv ${l.cibil>=700?'ok':l.cibil>=650?'warn':l.cibil>0?'bad':'warn'}" style="font-size:15px;font-weight:500">${l.cibil||'—'}</div></div>
+        <div><div class="slbl">FOIR</div><div class="rv ${l.income&&(l.emi/l.income)<=0.4?'ok':l.income&&(l.emi/l.income)<=0.55?'warn':l.income?'bad':'warn'}" style="font-size:15px;font-weight:500">${foir}</div></div>
+        <div><div class="slbl">Doc %</div><div class="rv ${cPct(l)>=80?'ok':cPct(l)>=50?'warn':'bad'}" style="font-size:15px;font-weight:500">${cPct(l)}%</div></div>
+        <div><div class="slbl">LTV</div><div class="rv ${!l.property?'warn':l.property.ltv<=80?'ok':l.property.ltv<=90?'warn':'bad'}" style="font-size:15px;font-weight:500">${l.property?l.property.ltv+'%':'—'}</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="font-size:12px;color:var(--color-text-secondary);min-width:90px">Risk score ${sc}/100</div>
+        <div class="sbar" style="flex:1"><div class="sfill" style="width:${sc}%;background:${sc>=75?'#639922':sc>=50?'#BA7517':'#E24B4A'}"></div></div>
+        <button onclick="sendPrompt('Detailed risk assessment for ${l.name} (${l.id}): CIBIL ${l.cibil||'not assessed'}, ${l.type} ₹${l.amount.toLocaleString('en-IN')}, income ₹${l.income||0}/month, FOIR ${foir}, doc compliance ${cPct(l)}%, LTV ${l.property?l.property.ltv+'%':'N/A'}. Flag all risks and suggest mitigations per RBI norms.')" style="font-size:11px;padding:5px 10px">Report ↗</button>
+      </div>
+    </div>`;}).join('');
+}
+renderDash();
+</script>
